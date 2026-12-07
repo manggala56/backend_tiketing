@@ -34,6 +34,8 @@ class FinancialReportAndMapTest extends TestCase
             ->assertOk()
             ->assertSee('klz-map-canvas')
             ->assertSee('tile.openstreetmap.org')
+            ->assertSee('kilatzRouteMap')
+            ->assertDontSee("OpenStreetMap</a> contributors',")
             ->assertSee('Peta Jaringan Rute Bus Bandara')
             ->assertSee('Stasiun Bandung');
 
@@ -44,6 +46,8 @@ class FinancialReportAndMapTest extends TestCase
             ->assertOk()
             ->assertSee('klz-map-canvas')
             ->assertSee('tile.openstreetmap.org')
+            ->assertSee('kilatzRouteMap')
+            ->assertDontSee("OpenStreetMap</a> contributors',")
             ->assertSee('Peta Rute Layanan Armada PO')
             ->assertSee('Stasiun Bandung');
     }
