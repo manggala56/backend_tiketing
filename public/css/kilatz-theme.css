@@ -1,0 +1,408 @@
+/* KILATZ Airport Bus Ticketing — Custom Filament v3 Light & Dark Theme + Mobile-First Teknisi UX */
+
+:root {
+    --klz-bg-light: #f4f7fb;
+    --klz-surface-light: #ffffff;
+    --klz-border-light: rgba(15, 23, 42, 0.08);
+    --klz-primary: #1d4ed8;
+    --klz-primary-soft: rgba(29, 78, 216, 0.1);
+    --klz-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(29, 78, 216, 0.04);
+    --klz-shadow-md: 0 8px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(29, 78, 216, 0.06);
+}
+
+.dark {
+    --klz-bg-dark: #0b1120;
+    --klz-surface-dark: #131c31;
+    --klz-surface-elevated: #18233c;
+    --klz-border-dark: rgba(148, 163, 184, 0.14);
+    --klz-shadow-dark: 0 10px 30px rgba(2, 6, 23, 0.45);
+}
+
+/* Canvas background */
+html:not(.dark) body.fi-body {
+    background-color: var(--klz-bg-light);
+    background-image: radial-gradient(circle at top right, rgba(29, 78, 216, 0.06), transparent 42%);
+}
+
+html.dark body.fi-body {
+    background-color: var(--klz-bg-dark);
+    background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 45%);
+}
+
+/* Sidebar & Topbar refinements */
+.fi-topbar nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+html:not(.dark) .fi-topbar nav {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid var(--klz-border-light);
+}
+
+html.dark .fi-topbar nav {
+    background-color: rgba(15, 23, 42, 0.88);
+    border-bottom: 1px solid var(--klz-border-dark);
+}
+
+html:not(.dark) .fi-sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid var(--klz-border-light);
+}
+
+html.dark .fi-sidebar {
+    background-color: #0f172a;
+    border-right: 1px solid var(--klz-border-dark);
+}
+
+/* Active sidebar item pill */
+.fi-sidebar-item-active > a {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.45);
+    border-radius: 0.75rem;
+}
+
+.fi-sidebar-item-active > a svg,
+.fi-sidebar-item-active > a span {
+    color: #ffffff !important;
+}
+
+.fi-sidebar-item > a {
+    border-radius: 0.75rem;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Cards, Sections, Stats, Tables */
+.fi-wi-stats-overview-stat,
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-chart {
+    border-radius: 1rem !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat,
+html:not(.dark) .fi-section,
+html:not(.dark) .fi-ta-ctn,
+html:not(.dark) .fi-wi-chart {
+    background-color: var(--klz-surface-light);
+    border: 1px solid var(--klz-border-light);
+    box-shadow: var(--klz-shadow-sm);
+}
+
+html.dark .fi-wi-stats-overview-stat,
+html.dark .fi-section,
+html.dark .fi-ta-ctn,
+html.dark .fi-wi-chart {
+    background-color: var(--klz-surface-dark);
+    border: 1px solid var(--klz-border-dark);
+    box-shadow: var(--klz-shadow-dark);
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-2px);
+}
+
+/* Table header & row polish */
+html:not(.dark) .fi-ta-header-cell {
+    background-color: #f8fafc;
+}
+
+html.dark .fi-ta-header-cell {
+    background-color: #0f172a;
+}
+
+.fi-ta-row {
+    transition: background-color 0.15s ease;
+}
+
+/* Primary Buttons */
+.fi-btn-color-primary {
+    box-shadow: 0 4px 12px -2px rgba(29, 78, 216, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fi-btn-color-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -2px rgba(29, 78, 216, 0.45);
+}
+
+/* Login Page Card Styling */
+html:not(.dark) .fi-simple-layout {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(29, 78, 216, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.12), transparent 40%),
+        #f1f5f9;
+}
+
+html.dark .fi-simple-layout {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.14), transparent 45%),
+        #070b14;
+}
+
+.fi-simple-main {
+    border-radius: 1.25rem !important;
+}
+
+html:not(.dark) .fi-simple-main {
+    border: 1px solid rgba(29, 78, 216, 0.12);
+    box-shadow: var(--klz-shadow-md);
+}
+
+html.dark .fi-simple-main {
+    background-color: #111827 !important;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: 0 24px 48px rgba(2, 6, 23, 0.65);
+}
+
+/* Brand & Theme Toggle Utilities */
+.klz-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+}
+
+.klz-brand-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+
+.klz-brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+
+html.dark .klz-brand-text {
+    color: #f8fafc;
+}
+
+.klz-brand-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 9999px;
+    background-color: rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+    border: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+html.dark .klz-brand-badge {
+    background-color: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.3);
+}
+
+.klz-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background-color: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 36px;
+}
+
+.klz-theme-btn:hover {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border-color: rgba(29, 78, 216, 0.3);
+}
+
+html.dark .klz-theme-btn {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+html.dark .klz-theme-btn:hover {
+    background-color: #334155;
+    color: #93c5fd;
+}
+
+.klz-login-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.08) 0%, rgba(14, 165, 233, 0.08) 100%);
+    border: 1px solid rgba(29, 78, 216, 0.18);
+}
+
+html.dark .klz-login-banner {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.2) 0%, rgba(14, 165, 233, 0.14) 100%);
+    border-color: rgba(96, 165, 250, 0.25);
+}
+
+/* Mobile-First Responsive Rules (especially /teknisi field usage on phones & tablets) */
+@media (max-width: 767px) {
+    .fi-main {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    .fi-header {
+        gap: 0.75rem !important;
+    }
+
+    .fi-header-heading {
+        font-size: 1.35rem !important;
+    }
+
+    /* Minimum 44px touch targets on mobile */
+    .fi-btn,
+    .fi-input,
+    .fi-select-input,
+    .fi-ta-actions button,
+    .fi-ta-actions a,
+    .klz-theme-btn {
+        min-height: 44px;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 1rem !important;
+    }
+
+    .fi-ta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .fi-ta-actions > * {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    /* Make stacked split table rows look like crisp mobile cards */
+    .fi-ta-table tbody tr {
+        border-radius: 0.85rem;
+    }
+
+    .klz-theme-label {
+        display: none;
+    }
+}
+
+/* Route Network Map Widget */
+.klz-map-card {
+    border-radius: 1rem;
+    padding: 1.25rem;
+}
+
+html:not(.dark) .klz-map-card {
+    background-color: var(--klz-surface-light);
+    border: 1px solid var(--klz-border-light);
+    box-shadow: var(--klz-shadow-sm);
+}
+
+html.dark .klz-map-card {
+    background-color: var(--klz-surface-dark);
+    border: 1px solid var(--klz-border-dark);
+    box-shadow: var(--klz-shadow-dark);
+}
+
+.klz-map-canvas {
+    width: 100%;
+    height: 370px;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    z-index: 1;
+}
+
+@media (max-width: 767px) {
+    .klz-map-canvas {
+        height: 290px;
+    }
+}
+
+.klz-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+html:not(.dark) .klz-pill-btn {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+html.dark .klz-pill-btn {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+.klz-pill-btn.is-active {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+}
+
+html.dark .klz-map-canvas .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}
+
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+    background-color: #131c31;
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.klz-route-mini-card {
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+
+.klz-route-mini-card:hover {
+    border-color: rgba(29, 78, 216, 0.45);
+    transform: translateY(-1px);
+}
+
+html:not(.dark) .klz-route-mini-card {
+    background-color: #f8fafc;
+}
+
+html.dark .klz-route-mini-card {
+    background-color: #0f172a;
+}
